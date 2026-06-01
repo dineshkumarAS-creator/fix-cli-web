@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Geist+Mono:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+  
+  --color-bg-primary: #F8F5EE;
+  --color-bg-secondary: #F3EFE6;
+  --color-surface: #FFFFFF;
+  --color-border-dark: #C6C2BB;
+  --color-border-light: #E6E2DA;
+  --color-text-primary: #3B3A36;
+  --color-text-secondary: #7A7771;
+  --color-text-muted: #A29D94;
+  --color-accent-blue: #5E8BFF;
+  --color-success-green: #6FBF73;
+  --color-warning-orange: #F4A259;
+  
+  --shadow-soft: 0 4px 12px rgba(59, 58, 54, 0.04), 0 1px 3px rgba(59, 58, 54, 0.02);
+  --shadow-long: 0 24px 48px -12px rgba(59, 58, 54, 0.12), 0 8px 24px -8px rgba(59, 58, 54, 0.06);
+}
+
+@layer base {
+  html, body {
+    background-color: #F8F5EE; /* fallback to Primary Background */
+    color: #3B3A36; /* fallback to Primary Text */
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+}
+
+/* Elegant scrollbar styling to match the Claude warm aesthetic */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F8F5EE;
+}
+::-webkit-scrollbar-thumb {
+  background: #C6C2BB;
+  border-radius: 9999px;
+  border: 2px solid #F8F5EE;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #7A7771;
+}
+
+/* Animations & transitions */
+.smooth-transition {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glow-glow {
+  position: relative;
+}
+.glow-glow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 15px var(--color-accent-blue);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.glow-glow:hover::after {
+  opacity: 0.15;
+}
+
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.terminal-cursor {
+  animation: cursor-blink 1s step-end infinite;
+}
